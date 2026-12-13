@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeyla Najafova portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personlig men saklig, som en välgjord tidtabell: tydlig, ordnad, självsäker
+   IDEA en skissbok som blir produkt: varje projekt visas som vägen från behov till fungerande gränssnitt
+   PICTURE stor ritning där en wireframe till vänster blir ett färdigt gränssnitt till höger, med en röd linje emellan
+   COLOUR vitt, svart, signalrött #e4002b, en grå; natt #0e0e0e
+   TYPE Archivo bred 800 för rubriker + Archivo för text
+   LAYOUT laptop: namn överst, bilden i full bredd under; telefon: namn, bild, kontakt */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#2e2e2e);--red:#e4002b;--soft:light-dark(#f3f3f3,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--ink)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.nav b{font-stretch:112%;font-weight:800}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav nav a{text-decoration:none;padding:8px 0;font-size:15px}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--red)}
+</style>
+<header class="nav"><div class="wrap"><b>Jeyla Najafova</b><nav aria-label="Sidor"><a href="#projekt">Projekt</a><a href="#process">Arbetssätt</a><a href="#kompetens">Kompetenser</a><a href="#om">Om mig</a><a href="#kontakt">Kontakt</a></nav></div></header>
+
+<style>
+.hero .wrap{display:grid;gap:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(44px,8vw,96px)}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p{margin:0;font-size:clamp(18px,1.8vw,21px);max-width:38ch}
+.hero .role{color:var(--red);font-weight:700;font-size:18px;margin-bottom:10px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fig{position:relative;min-height:clamp(240px,34vw,420px);background:var(--soft)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 14px Archivo,sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.hero .note{font-size:13px;color:var(--mut);margin:0;max-width:none}
+@media(max-width:700px){.hero .lead{grid-template-columns:1fr}.cta{justify-content:flex-start}}
+@media(max-width:560px){.fig{min-height:480px}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div>
+    <div class="role">Frontendutvecklare med UX-fokus</div>
+    <h1>Jeyla Najafova</h1>
+  </div>
+  <div class="lead">
+    <p>Jag gör skisser till gränssnitt som fungerar för den som använder dem. Sedan 2025 har jag byggt delar av fortnox.se i React, Next.js och TypeScript, med designsystem, tillgänglighet och tydliga användarflöden.</p>
+    <div class="cta"><a class="btn red" href="#projekt">Se projekten</a><a class="btn" href="https://github.com/Jeyla92">GitHub</a><a class="btn" href="https://www.linkedin.com/in/jeyla-najafova-2372a5172">LinkedIn</a></div>
+  </div>
+  <div class="fig" id="heroFig" role="img" aria-label="Ritning: en wireframe med grå rutor till vänster blir ett färdigt formulär till höger, med en röd linje som förbinder dem"><svg id="heroSvg"></svg></div>
+  <p class="note">Illustrationerna på sidan är ritade för portfolion och är inte skärmbilder av kunders eller arbetsgivares system.</p>
+</div></section>
+
+<style>
+.proj{border-top:4px solid var(--ink)}
+.proj h2,.sec h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:8px}
+.intro{color:var(--mut);margin:0 0 clamp(20px,3vw,36px);max-width:62ch}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,48px);padding-block:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
+.case .art{background:var(--soft);aspect-ratio:4/3;position:relative}
+.case .art svg{position:absolute;inset:0;width:100%;height:100%}
+.case h3{font-size:clamp(24px,2.6vw,32px);margin:4px 0 12px}
+.meta{font-size:14px;color:var(--red);font-weight:700}
+.case dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0 0 14px}
+.case dt{font-weight:700}
+.case dd{margin:0}
+.case ul{margin:0;padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);padding:3px 9px}
+.live{display:inline-flex;margin-top:14px;margin-right:24px;min-height:44px;align-items:center;font-weight:700;color:var(--red)}
+@media(max-width:760px){.case{grid-template-columns:1fr}.case dl{grid-template-columns:1fr;gap:2px}.case dd{margin-bottom:8px}}
+</style>
+<section class="band proj" id="projekt"><div class="wrap">
+  <h2>Projekt</h2>
+  <p class="intro">Ett urval av det jag har byggt på egen hand, på Fortnox och under utbildningen. Varje projekt visar behovet, min roll och hur jag löste det.</p>
+  <div id="cases"></div>
+</div></section>
+
+<style>
+.sec{border-top:4px solid var(--ink)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.route::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:var(--red)}
+.stop{position:relative;padding-top:56px}
+.stop::before{content:"";position:absolute;top:8px;left:0;width:30px;height:30px;border-radius:50%;background:var(--bg);border:5px solid var(--red)}
+.stop h3{font-size:22px;margin-bottom:8px}
+.stop p{margin:0 0 8px;font-size:16px}
+.stop small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+@media(max-width:760px){.route{grid-template-columns:1fr;gap:4px;padding-left:48px}.route::before{left:13px;right:auto;top:0;bottom:0;width:4px;height:auto}.stop{padding-top:6px;padding-bottom:18px}.stop::before{left:-48px;top:4px}}
+</style>
+<section class="band sec" id="process"><div class="wrap">
+  <h2>Så arbetar jag</h2>
+  <p class="intro">Från behov till kod, med samma steg i stort som i smått.</p>
+  <div class="route" id="route"></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px}
+.skill{padding:16px 0;border-top:1px solid var(--line)}
+.skill h3{font-size:19px;margin-bottom:6px}
+.skill p{margin:0;font-size:15.5px;color:var(--mut)}
+</style>
+<section class="band sec" id="kompetens"><div class="wrap">
+  <h2>Kompetenser</h2>
+  <p class="intro">Det jag använder i produktion, i egna projekt eller har arbetat med under utbildningen.</p>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px);align-items:start}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.facts b{white-space:nowrap}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band sec about" id="om"><div class="wrap">
+  <div><h2>Om mig</h2></div>
+  <div>
+    <p>Innan jag blev utvecklare arbetade jag med HR, rekrytering och karriärcoachning. Där lärde jag mig att lyssna efter vad människor faktiskt behöver, och det tar jag med mig in i varje gränssnitt jag bygger.</p>
+    <p>Jag började på Fortnox som LIA-praktikant i november 2025 och erbjöds anställning direkt efter praktiken. Där har jag arbetat i Greenhouse-teamet, som äger fortnox.se med webbplats, karriärsajt, kassa och köpflöde.</p>
+    <ul class="facts">
+      <li><b>Senast</b><span>Frontendutvecklare, Fortnox AB, Växjö</span></li>
+      <li><b>Tillgänglig</b><span>Kan börja omgående</span></li>
+      <li><b>Utbildning</b><span>Frontendutvecklare, YH-examen, EC Utbildning (2024–2026)</span></li>
+      <li><b>Bakgrund</b><span>HR-utbildning, rekryterare och karriärkonsult</span></li>
+      <li><b>Språk</b><span>Azerbajdzjanska (modersmål), svenska (C2), engelska (C1)</span></li>
+      <li><b>Ort</b><span>Växjö, flyttar gärna för rätt roll</span></li>
+      <li><b>På fritiden</b><span>Lär mig hur säkra webbapplikationer byggs och skyddas, och skriver egna skript och mindre projekt i Python.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
+.contact .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px}
+.contact .item{border-top:4px solid var(--red);padding-top:12px}
+.contact .item span{display:block;font-size:14px;opacity:.75}
+.contact .item a,.contact .item b{font-size:18px;font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+.contact .item a:hover,.contact .item a:focus-visible{text-decoration:underline}
+.contact footer{margin-top:clamp(28px,4vw,48px);font-size:13px;opacity:.7}
+</style>
+<section class="band contact" id="kontakt"><div class="wrap">
+  <h2>Hör gärna av dig</h2>
+  <div class="grid">
+    <div class="item"><span>E-post</span><a href="mailto:jeyla.najafova7@gmail.com">jeyla.najafova7@gmail.com</a></div>
+    <div class="item"><span>Telefon</span><b>+46 72 929 35 34</b></div>
+    <div class="item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/jeyla-najafova-2372a5172">linkedin.com/in/jeyla-najafova-2372a5172</a></div>
+  </div>
+  <footer>Jeyla Najafova, portfolio, december 2026</footer>
+</div></section>
+
+<script>
+{
+const cases=[
+ {meta:'Eget projekt · december 2026',title:'Jobbsökar-tracker',art:'tracker',
+  need:'När jag sökte jobb låg ansökningarna utspridda i mejl, anteckningar och flikar, och det var lätt att missa en uppföljning.',
+  role:'Hela vägen själv: krav, wireframes, utveckling, tester och publicering.',
+  done:['Kravställde behoven som user stories med acceptanskriterier.','Ritade wireframes i Figma för översikt, formulär, detaljvy och mobil, och jämförde dem med den färdiga appen.','En Att göra-lista som visar försenade och ofärdiga steg först, med status i både färg och text.','Formulär med en felsammanfattning som flyttar fokus till fältet som behöver rättas.','Sök lediga jobb i Platsbanken via Arbetsförmedlingens öppna API och spara en annons som ansökan.','Tillståndet hanteras i Redux Toolkit och annonserna hämtas med RTK Query. Testerna i Vitest körs automatiskt före varje publicering.'],
+  tech:['React 19','TypeScript','Redux Toolkit','RTK Query','React Router','Vitest','Figma','GitHub Actions'],link:'',
+  links:[{href:'https://jeyla92.github.io/jobbsokar-tracker/',label:'Se appen live'},{href:'https://github.com/Jeyla92/jobbsokar-tracker',label:'Se koden och processen på GitHub'}]},
+ {meta:'Fortnox · 2026, pågående',title:'Ansökningsflödet på Fortnox karriärsajt',art:'api',
+  need:'En jobbansökan med CV ska komma fram säkert och korrekt till rekryteringssystemet, oavsett hur formuläret ser ut.',
+  role:'Ansvarig för karriärsajten. Byggde den osynliga delen som tar emot ansökan och skickar den vidare.',
+  done:['En API-route i Next.js som tar emot ansökan och CV i samma anrop och svarar med tydliga statuskoder.','Validering med zod, med felkoder som gränssnittet kan översätta och typer som härleds direkt från schemat.','Integration mot rekryteringssystemet Teamtailor via REST-API: filuppladdning, kandidat och ansökan, med tidsgräns på anropen.','Skydd mot bottar och missbruk, och loggning som aldrig innehåller personuppgifter.','Testade flödet utan riktig API-nyckel, med mockade anrop och curl mot den lokala servern.'],
+  tech:['Next.js Route Handlers','TypeScript','zod','REST-API','Teamtailor','curl'],link:''},
+ {meta:'Fortnox · LIA, januari–april 2026',title:'Bokningssidan för Fortnox utbildningar',art:'form',
+  need:'Kunder ska enkelt hitta rätt kurstillfälle och anmäla sig, utan att fastna i formuläret.',
+  role:'Ansvarade för uppgifterna från skiss till färdig sida, i nära samarbete med en designer.',
+  done:['Anmälningsformulär med namn, e-post, telefon, organisationsnummer, företagsuppgifter, adress, val av tillfälle och kostönskemål.','Valideringen av organisationsnummer visar felet först när alla tio siffror är ifyllda, så att ingen får ett felmeddelande mitt i skrivandet.','Kampanjkoder valideras direkt, med tydlig markering när koden fungerar eller inte.','Kurser och tillfällen hämtas från EduAdmins REST-API, med rätt datum och tider för både endags- och flerdagskurser.','Captcha mot spam och en layout anpassad för mobil.'],
+  tech:['Next.js','React','TypeScript','Storyblok','EduAdmin REST-API','Figma'],link:'https://www.fortnox.se/utbildningar'},
+ {meta:'Fortnox · 2026',title:'Formulärkomponenter i designsystemet',art:'kit',
+  need:'Formulär på fortnox.se ska se ut och bete sig likadant överallt och fungera för alla, även med tangentbord.',
+  role:'Utvecklade och dokumenterade komponenter i Fortnox designsystem.',
+  done:['TextField med etiketter som inte hoppar och tydliga valideringsmeddelanden.','Select med tangentbordsnavigering och möjlighet att rensa valet.','Toggle ombyggd med nya varianter och tillgänglig fokusmarkering.','Stories för alla lägen och varianter i Storybook, så att designers och utvecklare ser samma sak.'],
+  tech:['React','TypeScript','SCSS-moduler','Designtokens','Storybook','Atomic design','aria'],link:''},
+ {meta:'Fortnox · Agentathon (intern hackathon), november 2026',title:'Prototyp: AI-coach som hjälper besökare att välja paket',art:'chat',
+  need:'Det kan vara svårt för en ny kund att veta vilket paket som passar. Idén var en coach som hjälper besökaren att hitta rätt, med egna ord eller genom att klicka sig fram.',
+  role:'Byggde gränssnittet i prototypen, tillsammans med en kollega som byggde agenten. Var med och kravställde agentens gränser.',
+  done:['Chattfönster, klickbara val och paketkort med en Beställ-knapp.','Kravställning: vad coachen får säga, vad den aldrig får göra, när den ska hänvisa till sälj eller support och vilka typfrågor den ska klara.','Demade lösningen för teamen på Agentathon.'],
+  tech:['React','Next.js','TypeScript','AI-agent','Chattgränssnitt','Hackathon'],link:''},
+ {meta:'Fortnox · hösten 2026',title:'Kassan och köpflödet',art:'error',
+  need:'När något går fel i ett köp ska kunden få ett tydligt besked, inte en trasig sida.',
+  role:'Utveckling, felhantering och mobilanpassning.',
+  done:['Felhantering när en beställning misslyckas och när uppslaget av företagsuppgifter inte hittar något.','En egen testplan för att framkalla felen medvetet.','Mobilanpassad varukorg, kassaformulär och meny, med delad state i Context API.'],
+  tech:['Next.js','React','TypeScript','Context API','Testplaner'],link:''},
+ {meta:'EC Utbildning · examensarbete 2026',title:'Next.js och Storyblok i praktiken',art:'doc',
+  need:'Hur fungerar ett headless CMS för dem som faktiskt redigerar sidorna, och hur samarbetar design och utveckling bäst?',
+  role:'Skrev examensrapporten utifrån arbetet på Fortnox.',
+  done:['Jämförde Next.js med traditionell React.','Undersökte hur redaktörer upplever ett headless CMS.','Visade hur Storybook stödjer samarbetet mellan design och utveckling.','Byggde sedan en varning i förhandsvisningen i Storyblok, så att redaktörer förstår vad som händer när en sida har en aktiv omdirigering.'],
+  tech:['Next.js','Storyblok','Storybook','Användarperspektiv'],link:''}
+];
+const stops=[
+ {t:'Förstå behovet',p:'Vem använder det här, och vad behöver de för att lyckas?',s:'Examensarbetet om hur redaktörer upplever Storyblok. Behovet bakom AI-coachen på Agentathon.'},
+ {t:'Skissa och kravställ',p:'Wireframes, flöden och tydliga krav innan koden.',s:'Kravställningen av AI-coachen. User stories och wireframes i Figma för Jobbsökar-trackern.'},
+ {t:'Bygg i komponenter',p:'Återanvändbara, tillgängliga komponenter med genomtänkt state.',s:'Formulärkomponenter i designsystemet. Context API i kassan och Redux Toolkit i Jobbsökar-trackern.'},
+ {t:'Testa och förfina',p:'Testa felen medvetet och ändra utan att något går sönder.',s:'Testplanen för kassan. Vitest-tester som körs automatiskt före varje publicering av Jobbsökar-trackern.'}
+];
+const skills=[
+ ['UX och design','Wireframes, prototyper, kravställning, Figma, designprinciper, tillgänglighet, designsystem, atomic design, designtokens'],
+ ['Frontend','React, Next.js (App Router), React Router, TypeScript, JavaScript, HTML, CSS, SCSS-moduler, Tailwind CSS, Angular, responsiv design'],
+ ['State och kodstruktur','Redux Toolkit, RTK Query, Context API, hooks, egna hooks, server- och klientkomponenter, typer genererade från CMS, kodgranskning'],
+ ['Backend och API','Next.js Route Handlers, Node.js, Express, REST API, Zod, SQL, C#, ASP.NET Core, Entity Framework Core, Java, Spring Boot, Python'],
+ ['CMS och verktyg','Storyblok, Storybook, Git och GitHub, GitHub Actions, Vitest, Jira, Chrome DevTools'],
+ ['Arbetssätt','Scrum, Kanban, pull requests, testplaner, samarbete med designers och redaktörer']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arts={
+ form:`<rect x="70" y="40" width="260" height="220" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>${[0,1,2].map(i=>`<rect x="94" y="${70+i*48}" width="90" height="8" fill="var(--mut)"/><rect x="94" y="${84+i*48}" width="212" height="22" fill="none" stroke="var(--ink)" stroke-width="2"/>`).join('')}<rect x="94" y="${84+2*48}" width="212" height="22" fill="none" stroke="var(--red)" stroke-width="3"/><rect x="94" y="214" width="110" height="28" fill="var(--red)"/>`,
+ kit:[0,1,2,3].map(i=>{const x=60+(i%2)*150,y=40+Math.floor(i/2)*115;return `<rect x="${x}" y="${y}" width="130" height="95" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`+(i==0?`<rect x="${x+16}" y="${y+40}" width="98" height="22" fill="none" stroke="var(--ink)" stroke-width="2"/>`:i==1?`<rect x="${x+16}" y="${y+40}" width="98" height="22" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${x+98} ${y+48}l6 6l6-6" fill="none" stroke="var(--ink)" stroke-width="2"/>`:i==2?`<rect x="${x+16}" y="${y+38}" width="24" height="24" fill="var(--red)"/><path d="M${x+21} ${y+50}l5 5l9-10" fill="none" stroke="#fff" stroke-width="3"/><rect x="${x+50}" y="${y+46}" width="60" height="8" fill="var(--mut)"/>`:`<rect x="${x+16}" y="${y+38}" width="50" height="26" rx="13" fill="var(--red)"/><circle cx="${x+53}" cy="${y+51}" r="9" fill="#fff"/><rect x="${x+76}" y="${y+46}" width="36" height="8" fill="var(--mut)"/>`)}).join(''),
+ chat:`<rect x="60" y="30" width="280" height="240" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="84" y="56" width="170" height="34" fill="var(--soft)" stroke="var(--line)"/><rect x="170" y="102" width="146" height="30" fill="var(--ink)"/>${[0,1,2].map(i=>`<rect x="${84+i*78}" y="148" width="70" height="26" fill="none" stroke="var(--red)" stroke-width="2"/>`).join('')}<rect x="84" y="190" width="232" height="58" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><rect x="226" y="214" width="76" height="22" fill="var(--red)"/>`,
+ error:`<rect x="70" y="40" width="260" height="220" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="94" y="64" width="212" height="70" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="122" cy="99" r="14" fill="var(--red)"/><rect x="119" y="89" width="6" height="12" fill="#fff"/><rect x="119" y="104" width="6" height="5" fill="#fff"/><rect x="146" y="88" width="140" height="9" fill="var(--ink)"/><rect x="146" y="104" width="110" height="7" fill="var(--mut)"/>${[0,1].map(i=>`<rect x="94" y="${154+i*32}" width="212" height="22" fill="none" stroke="var(--ink)" stroke-width="2"/>`).join('')}<rect x="196" y="222" width="110" height="24" fill="var(--ink)"/>`,
+ tracker:`<rect x="50" y="30" width="300" height="240" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="70" y="50" width="120" height="12" fill="var(--ink)"/><rect x="262" y="46" width="68" height="20" fill="var(--red)"/>${[0,1,2].map(i=>`<rect x="70" y="${80+i*28}" width="260" height="22" fill="${i<2?'var(--soft)':'var(--bg)'}" stroke="var(--line)"/><rect x="70" y="${80+i*28}" width="5" height="22" fill="${i<2?'var(--red)':'var(--ink)'}"/><rect x="84" y="${88+i*28}" width="${120-i*20}" height="6" fill="var(--mut)"/>`).join('')}${[0,1,2,3].map(i=>`<rect x="${70+i*48}" y="170" width="42" height="16" rx="8" fill="${i==0?'var(--ink)':'none'}" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}${[0,1].map(i=>`<rect x="${70+i*134}" y="198" width="126" height="54" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="${80+i*134}" y="208" width="64" height="8" fill="var(--ink)"/><rect x="${80+i*134}" y="222" width="48" height="6" fill="var(--mut)"/>`).join('')}`,
+ api:`<rect x="28" y="95" width="100" height="110" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>${[0,1,2].map(i=>`<rect x="42" y="${112+i*26}" width="72" height="16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}<rect x="42" y="186" width="44" height="12" fill="var(--red)"/><path d="M128 150h22" stroke="var(--red)" stroke-width="4"/><path d="M146 143l8 7l-8 7" fill="none" stroke="var(--red)" stroke-width="3"/><rect x="154" y="80" width="92" height="140" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/><rect x="168" y="98" width="64" height="10" fill="var(--ink)"/>${[0,1,2,3].map(i=>`<rect x="168" y="${122+i*20}" width="${56-i*8}" height="6" fill="var(--mut)"/>`).join('')}<path d="M178 202l8 8l16-16" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M246 150h22" stroke="var(--red)" stroke-width="4"/><path d="M264 143l8 7l-8 7" fill="none" stroke="var(--red)" stroke-width="3"/><rect x="272" y="95" width="100" height="110" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/>${[0,1,2].map(i=>`<circle cx="292" cy="${120+i*28}" r="7" fill="var(--ink)"/><rect x="306" y="${116+i*28}" width="52" height="8" fill="var(--mut)"/>`).join('')}`,
+ doc:`<rect x="110" y="30" width="180" height="240" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="132" y="56" width="120" height="12" fill="var(--ink)"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="132" y="${84+i*14}" width="${136-(i%3)*22}" height="6" fill="var(--mut)"/>`).join('')}<rect x="132" y="190" width="136" height="56" fill="var(--soft)" stroke="var(--line)"/><path d="M140 236l28-22l24 14l30-26l38 20" fill="none" stroke="var(--red)" stroke-width="3"/>`
+};
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${arts[c.art]}</svg></div><div><div class="meta">${esc(c.meta)}</div><h3>${esc(c.title)}</h3><dl><dt>Behov</dt><dd>${esc(c.need)}</dd><dt>Min roll</dt><dd>${esc(c.role)}</dd><dt>Lösning</dt><dd><ul>${c.done.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></dd></dl><ul class="tags">${c.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.link?`<a class="live" href="${esc(c.link)}">Se sidan live på fortnox.se</a>`:''}${(c.links||[]).map(l=>`<a class="live" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</div></article>`).join('');
+document.getElementById('route').innerHTML=stops.map(s=>`<div class="stop"><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><small>${esc(s.s)}</small></div>`).join('');
+document.getElementById('skills').innerHTML=skills.map(([k,v])=>`<div class="skill"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join('');
+
+const svg=document.getElementById('heroSvg');
+const drawHero=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<560,pad=Math.max(16,W*.05),gap=narrow?20:W*.12;
+ const cw=narrow?(W-pad*2):(W-pad*2-gap)/2,ch=narrow?(H-pad*2-gap)/2:H-pad*2-28;
+ const a={x:pad,y:pad},b=narrow?{x:pad,y:pad+ch+gap}:{x:pad+cw+gap,y:pad};
+ const rows=4,rh=Math.min(54,(ch-60)/rows);
+ const card=(o,done)=>{let s=`<rect x="${o.x}" y="${o.y}" width="${cw}" height="${ch}" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" ${done?'':'stroke-dasharray="10 7"'}/>`;
+  s+=`<rect x="${o.x+20}" y="${o.y+20}" width="${cw*.45}" height="${done?14:10}" fill="${done?'var(--ink)':'var(--mut)'}" opacity="${done?1:.5}"/>`;
+  for(let i=0;i<rows-1;i++){const y=o.y+50+i*rh;
+   s+=`<rect x="${o.x+20}" y="${y}" width="${cw*.28}" height="7" fill="var(--mut)" opacity="${done?.9:.45}"/>`;
+   s+=`<rect x="${o.x+20}" y="${y+14}" width="${cw-40}" height="${Math.max(16,rh-28)}" fill="none" stroke="${done&&i==1?'var(--red)':'var(--ink)'}" stroke-width="${done?2.5:2}" ${done?'':'stroke-dasharray="6 5"'} opacity="${done?1:.6}"/>`;
+   if(done&&i==1)s+=`<rect x="${o.x+20}" y="${y+18+Math.max(16,rh-28)}" width="${cw*.4}" height="6" fill="var(--red)"/>`;}
+  const by=o.y+50+(rows-1)*rh;
+  s+= done?`<rect x="${o.x+20}" y="${by}" width="${Math.min(150,cw*.45)}" height="30" fill="var(--red)"/><rect x="${o.x+34}" y="${by+12}" width="${Math.min(110,cw*.3)}" height="6" fill="#fff"/>`:`<rect x="${o.x+20}" y="${by}" width="${Math.min(150,cw*.45)}" height="30" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>`;
+  return s;};
+ let s=card(a,false)+card(b,true);
+ const sx=narrow?a.x+cw*.5:a.x+cw,sy=narrow?a.y+ch:a.y+ch*.5,ex=narrow?b.x+cw*.5:b.x,ey=narrow?b.y:b.y+ch*.5;
+ s+=`<path class="link" d="M${sx} ${sy} ${narrow?`L${ex} ${ey}`:`C${sx+gap*.5} ${sy} ${ex-gap*.5} ${ey} ${ex} ${ey}`}" fill="none" stroke="var(--red)" stroke-width="5"/>`;
+ s+=`<circle cx="${ex}" cy="${ey}" r="8" fill="var(--red)"/>`;
+ if(!narrow){s+=`<text x="${a.x}" y="${H-12}" fill="var(--mut)">Skiss</text><text x="${b.x}" y="${H-12}" fill="var(--ink)">Färdigt gränssnitt</text>`;}
+ svg.innerHTML=s;
+};
+const heroRO=new ResizeObserver(drawHero);heroRO.observe(svg);drawHero();
+}
+</script>
+</body>
+</html>
